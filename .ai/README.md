@@ -9,6 +9,7 @@ left off. In a **private** project this is committed with the code. In a
 - `STATE.md` — current snapshot: what's in progress, where things stand, next step. Read first, update last.
 - `PLAN.md` — the roadmap / decisions above day-to-day tasks.
 - `tasks/` — one file per task (`NNN-short-name.md`). Status lives in the header.
+- `adr/` — architecture decision records + glossary (e.g. from `grill-with-docs`). Kept here, never in `docs/`.
 - `log/` — append-only session logs (`YYYY-MM-DD.md`).
 - `scratch/` — throwaway notes. Nothing here is durable.
 - `tooling.md` — how hooks / skills / subagents divide the work + Definition of Done + toolkit sources.

@@ -62,9 +62,11 @@ Never commit directly to `main`.
 
 ## Conventions
 
-- Prefer the vetted skills (see `.ai/tooling.md`) over ad-hoc process: brainstorm
-  before building, TDD for features/fixes, systematic-debugging for bugs,
-  code-review before finishing.
+- Prefer the vetted skills (see `.ai/tooling.md`) over ad-hoc process. Two skill
+  systems are installed but **one is primary (Matt Pocock)** — do not stack both
+  full workflows; see `.ai/tooling.md` for the exact split.
+- ADRs and glossaries (e.g. produced by `grill-with-docs`) go in **`.ai/adr/`**,
+  never `docs/` — keeps decision docs out of a public repo's history.
 - `tsconfig` is `strict` (if TypeScript).
 
 ---

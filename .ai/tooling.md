@@ -23,15 +23,42 @@ not style. Replicate it:
   on the diff, or run `/code-review` — not a same-context "looks fine".
 - Always feed `.ai/review-checklist.md` (this project's bug classes) to the reviewer.
 
-## Skills — methodology (from the toolkit)
+## Skills — one primary system, cherry-pick the rest
 
-Use these; don't reinvent process:
-- **brainstorming** — before any creative/feature work.
-- **test-driven-development** — no production code without a failing test first.
-- **systematic-debugging** — before proposing a fix for any bug.
-- **grilling / grill-with-docs** — stress-test a plan/design before building.
-- **/code-review** — self-review of the diff before finishing a task.
-- **/security-review** — when a change touches auth / secrets / network / storage.
+Two full skill systems are installed (Matt Pocock + superpowers). They **overlap**
+(brainstorming↔grilling, TDD↔tdd, code-review↔code-review, plans↔to-spec/to-tickets).
+Running both as complete workflows makes the agent flip-flop on command routing and
+TDD philosophy — like two antivirus programs fighting. So: **pick ONE primary,
+borrow the rest.**
+
+**Primary = Matt Pocock skills.** Use its flow end to end:
+`grill-with-docs → to-spec → to-tickets → implement → code-review`.
+`/ask-matt` is the router when unsure which skill fits.
+
+**From superpowers, borrow ONLY what Pocock lacks:**
+- `systematic-debugging` — for any bug / test failure / unexpected behaviour.
+- worktree isolation + subagent delegation — for isolating or parallelizing heavy work.
+
+Do **not** invoke superpowers' brainstorming / TDD / plan skills — Pocock's
+grilling / tdd / to-spec cover those, and mixing them is exactly the conflict.
+
+**Always-on, regardless of system:**
+- `/security-review` — when a change touches auth / secrets / network / storage.
+
+### Scale the process to the task size
+The full pipeline (grill → spec → tickets → implement → review) is for features
+and non-trivial fixes. For a trivial change (typo, one-liner, config tweak) heavy
+process hurts more than it helps — just typecheck + a quick self-review + commit.
+
+### Phase checkpoints (don't skip ahead)
+Spec-driven flow puts a human checkpoint between phases. Don't jump
+spec → tasks → implement in one shot: pause for confirmation after the spec and
+after the tickets, and review each ticket's diff on its own rather than one big dump.
+
+### Writing project skills (if you add your own)
+Follow the doc shape Matt Pocock uses — four sections: **What it does** / **When to
+reach for it** / **Common questions** / **It's working if**. Keep `SKILL.md` lean and
+defer detail to linked files (progressive disclosure).
 
 ## Toolkit sources (managed via `.ai/toolkit.json`)
 
