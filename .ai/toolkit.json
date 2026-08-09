@@ -2,7 +2,6 @@
   "_comment": "Machine-readable toolkit manifest. Consumed by .ai/scripts/toolkit.sh (install|update|check). Single source of truth for marketplaces, plugins, MCP servers, and attribution.",
 
   "marketplaces": {
-    "claude-plugins-official": "anthropics/claude-plugins-official",
     "mattpocock": "mattpocock/skills",
     "caveman": "JuliusBrussee/caveman"
   },
@@ -10,18 +9,11 @@
   "plugins": {
     "core": [
       {
-        "plugin": "superpowers",
-        "marketplace": "claude-plugins-official",
-        "author": "obra / Anthropic",
-        "repo": "anthropics/claude-plugins-official",
-        "purpose": "Process skills: brainstorming, test-driven-development, systematic-debugging, writing/executing plans, code review."
-      },
-      {
         "plugin": "mattpocock-skills",
         "marketplace": "mattpocock",
         "author": "Matt Pocock (aihero.dev)",
         "repo": "mattpocock/skills",
-        "purpose": "grilling, grill-with-docs, domain-modeling, to-spec, to-tickets, code-review, tdd, handoff."
+        "purpose": "The single workflow system: grill-with-docs, grilling, domain-modeling, to-spec, to-tickets, implement, code-review, tdd, diagnosing-bugs, ask-matt (router)."
       }
     ],
     "optional": [

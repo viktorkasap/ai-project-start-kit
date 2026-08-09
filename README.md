@@ -71,11 +71,12 @@ The kit does **not** initialize `.ai/.git` for you — that's a per-project choi
 
 ## Skills cheat-sheet
 
-The toolkit installs two plugins full of skills. The big one is
-[`mattpocock/skills`](https://github.com/mattpocock/skills) — a single plugin with
-~35 skills (invoke with `/<name>`). `superpowers` adds the process discipline
-(brainstorming, TDD, systematic-debugging). This section is here so you can glance
-back and remember what's available and in what order to use it.
+The toolkit installs
+[`mattpocock/skills`](https://github.com/mattpocock/skills) as the single workflow
+system — one plugin with ~35 skills (invoke with `/<name>`). We deliberately do
+**not** add a second full framework alongside it (see `.ai/tooling.md` for why).
+This section is here so you can glance back and remember what's available and in
+what order to use it.
 
 ### The main workflow chain
 
@@ -103,7 +104,6 @@ grill-with-docs → to-spec → to-tickets → implement → code-review
 **Planning & thinking**
 | Skill | Use it to |
 |---|---|
-| `brainstorming` *(superpowers)* | Explore intent/requirements before any creative work. |
 | `grilling` / `grill-me` | Relentless interview to stress-test a plan/decision. |
 | `grill-with-docs` | Same, but also writes ADRs + a glossary as you go. |
 | `domain-modeling` | Pin down domain terminology / ubiquitous language; record decisions. |
@@ -123,8 +123,8 @@ grill-with-docs → to-spec → to-tickets → implement → code-review
 **Code quality & debugging**
 | Skill | Use it to |
 |---|---|
-| `tdd` *(+ superpowers TDD)* | Build features/fixes test-first (red-green-refactor). |
-| `diagnosing-bugs` / `systematic-debugging` | Work a hard bug or perf regression methodically. |
+| `tdd` | Build features/fixes test-first (red-green-refactor). |
+| `diagnosing-bugs` | Work a hard bug or perf regression methodically. |
 | `codebase-design` | Design a module's interface (deep-module vocabulary). |
 | `improve-codebase-architecture` | Scan for deepening opportunities → HTML report → grill. |
 | `research` | Investigate against primary sources, capture findings as markdown. |

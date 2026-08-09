@@ -23,26 +23,26 @@ not style. Replicate it:
   on the diff, or run `/code-review` — not a same-context "looks fine".
 - Always feed `.ai/review-checklist.md` (this project's bug classes) to the reviewer.
 
-## Skills — one primary system, cherry-pick the rest
+## Skills — one system, on purpose
 
-Two full skill systems are installed (Matt Pocock + superpowers). They **overlap**
-(brainstorming↔grilling, TDD↔tdd, code-review↔code-review, plans↔to-spec/to-tickets).
-Running both as complete workflows makes the agent flip-flop on command routing and
-TDD philosophy — like two antivirus programs fighting. So: **pick ONE primary,
-borrow the rest.**
+**One workflow system only: Matt Pocock skills.** Deliberately not a second full
+framework alongside it — stacking two (e.g. superpowers) makes the agent flip-flop
+on command routing and TDD philosophy, like two antivirus programs fighting.
 
-**Primary = Matt Pocock skills.** Use its flow end to end:
+Use the Pocock flow end to end:
 `grill-with-docs → to-spec → to-tickets → implement → code-review`.
 `/ask-matt` is the router when unsure which skill fits.
 
-**From superpowers, borrow ONLY what Pocock lacks:**
-- `systematic-debugging` — for any bug / test failure / unexpected behaviour.
-- worktree isolation + subagent delegation — for isolating or parallelizing heavy work.
+It already covers what people reach to other frameworks for:
+- Debugging → `diagnosing-bugs` (no need for superpowers' systematic-debugging).
+- Requirements/planning → `grilling` / `grill-with-docs` (not a separate brainstorming skill).
+- Test-first → `tdd`.
 
-Do **not** invoke superpowers' brainstorming / TDD / plan skills — Pocock's
-grilling / tdd / to-spec cover those, and mixing them is exactly the conflict.
+Isolation & parallelism are **native**, not a framework feature:
+- Worktree isolation → plain `git worktree` (and the agent's built-in worktree mode).
+- Heavy/parallel work → dispatch subagents directly (see below).
 
-**Always-on, regardless of system:**
+**Always-on:**
 - `/security-review` — when a change touches auth / secrets / network / storage.
 
 ### Scale the process to the task size
@@ -68,8 +68,7 @@ nudges for updates.
 
 | Plugin / MCP | Marketplace / package | Author | Purpose |
 |---|---|---|---|
-| superpowers | anthropics/claude-plugins-official | obra / Anthropic | brainstorming, TDD, debugging, plans, review |
-| mattpocock-skills | mattpocock/skills | Matt Pocock | grilling, grill-with-docs, domain-modeling, to-spec/tickets |
+| mattpocock-skills | mattpocock/skills | Matt Pocock | grilling, grill-with-docs, domain-modeling, to-spec/tickets, implement, code-review, tdd, diagnosing-bugs |
 | caveman *(optional)* | JuliusBrussee/caveman | JuliusBrussee | token-compressed comms |
 | chrome-devtools | chrome-devtools-mcp | Google | drive Chrome: UI smoke, console/network logs |
 | firefox-devtools *(optional)* | @mozilla/firefox-devtools-mcp | Mozilla | drive Firefox for testing |

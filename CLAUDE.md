@@ -62,9 +62,9 @@ Never commit directly to `main`.
 
 ## Conventions
 
-- Prefer the vetted skills (see `.ai/tooling.md`) over ad-hoc process. Two skill
-  systems are installed but **one is primary (Matt Pocock)** — do not stack both
-  full workflows; see `.ai/tooling.md` for the exact split.
+- Prefer the vetted skills (see `.ai/tooling.md`) over ad-hoc process. **One
+  workflow system on purpose (Matt Pocock)** — don't add a second full framework
+  alongside it; see `.ai/tooling.md`.
 - ADRs and glossaries (e.g. produced by `grill-with-docs`) go in **`.ai/adr/`**,
   never `docs/` — keeps decision docs out of a public repo's history.
 - `tsconfig` is `strict` (if TypeScript).
