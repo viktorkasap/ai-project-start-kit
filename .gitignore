@@ -1,0 +1,18 @@
+# Private per-dev agent config (copy from CLAUDE.local.md.template)
+CLAUDE.local.md
+
+# Local MCP config (copy from .mcp.json.template)
+.mcp.json
+
+# Dependencies / build
+node_modules/
+dist/
+build/
+
+# OS / editor cruft
+.DS_Store
+*.log
+
+# NOTE: .ai/ is intentionally NOT ignored here — in this template it IS the
+# scaffold content. When you deploy into a PUBLIC project, add `.ai/` to that
+# project's .gitignore and use the companion-repo model (see .ai/README.md).

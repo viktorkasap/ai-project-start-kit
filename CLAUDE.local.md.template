@@ -1,0 +1,24 @@
+# CLAUDE.local.md — private, gitignored
+
+Local working guidance for the AI agent. Auto-loaded alongside `CLAUDE.md`, but
+kept out of git. Put anything private, personal, or secret-adjacent here.
+
+Copy this file to `CLAUDE.local.md` (already gitignored) and fill it in.
+
+## Personal preferences
+
+<!-- e.g. commit-message rules, tone, tools you prefer, things to never do. -->
+
+## Secrets / credentials pointers
+
+<!-- Paths to local credential files (NOT the secrets themselves). e.g.:
+     - API token lives in `.ai/credentials.md` (gitignored). -->
+
+## Local environment quirks
+
+<!-- Machine-specific paths, MCP setup notes, browser profiles, etc. -->
+
+## Companion-repo (public projects only)
+
+<!-- If this project is public and you split `.ai/` into its own private repo,
+     note the remote and the restore steps here. See `.ai/README.md`. -->

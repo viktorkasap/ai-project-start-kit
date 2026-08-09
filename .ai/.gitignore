@@ -1,0 +1,10 @@
+# Secrets / credentials — never back these up.
+credentials*
+*.local
+*.secret
+.env
+.env.*
+
+# Throwaway scratch content (keep the dir, ignore contents).
+scratch/*
+!scratch/.gitkeep
