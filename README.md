@@ -69,6 +69,88 @@ The kit does **not** initialize `.ai/.git` for you — that's a per-project choi
   the agent to offer an update.
 - On demand: `.ai/scripts/toolkit.sh check` (refresh) / `toolkit.sh update` (apply).
 
+## Skills cheat-sheet
+
+The toolkit installs two plugins full of skills. The big one is
+[`mattpocock/skills`](https://github.com/mattpocock/skills) — a single plugin with
+~35 skills (invoke with `/<name>`). `superpowers` adds the process discipline
+(brainstorming, TDD, systematic-debugging). This section is here so you can glance
+back and remember what's available and in what order to use it.
+
+### The main workflow chain
+
+Fuzzy idea → shipped code, one skill handing off to the next:
+
+```
+grill-with-docs → to-spec → to-tickets → implement → code-review
+     (or grilling / brainstorming to explore first)
+```
+
+- **grill-with-docs / grilling** — interview to sharpen the plan (grill-with-docs also writes ADRs + glossary).
+- **to-spec** — synthesize the conversation into a spec on the issue tracker.
+- **to-tickets** — break the spec into small tracer-bullet tickets with blocking edges.
+- **implement** — build a ticket/spec.
+- **code-review** — review the branch on two axes (standards + spec) in parallel sub-agents.
+
+> One-time per repo before using tracker-based skills (`to-spec`, `to-tickets`,
+> `triage`, `wayfinder`): run `/setup-matt-pocock-skills`. The grill / prototype /
+> tdd skills work immediately with no setup.
+>
+> Not sure which to use? `/ask-matt` is a router that picks the skill for your situation.
+
+### Skills by purpose
+
+**Planning & thinking**
+| Skill | Use it to |
+|---|---|
+| `brainstorming` *(superpowers)* | Explore intent/requirements before any creative work. |
+| `grilling` / `grill-me` | Relentless interview to stress-test a plan/decision. |
+| `grill-with-docs` | Same, but also writes ADRs + a glossary as you go. |
+| `domain-modeling` | Pin down domain terminology / ubiquitous language; record decisions. |
+| `wayfinder` | Plan work too big for one session as a map of decision tickets. |
+| `prototype` | Throwaway prototype to sanity-check a model / UI feel. |
+| `to-questionnaire` | Turn a decision you can't answer into a questionnaire for someone else. |
+
+**Spec → ship**
+| Skill | Use it to |
+|---|---|
+| `to-spec` | Turn the conversation into a spec on the tracker. |
+| `to-tickets` | Break a plan/spec into small connected tickets. |
+| `implement` | Build a piece of work from a spec/tickets. |
+| `code-review` | Review a branch/PR (standards + spec axes). |
+| `triage` | Move issues/PRs through a triage state machine. |
+
+**Code quality & debugging**
+| Skill | Use it to |
+|---|---|
+| `tdd` *(+ superpowers TDD)* | Build features/fixes test-first (red-green-refactor). |
+| `diagnosing-bugs` / `systematic-debugging` | Work a hard bug or perf regression methodically. |
+| `codebase-design` | Design a module's interface (deep-module vocabulary). |
+| `improve-codebase-architecture` | Scan for deepening opportunities → HTML report → grill. |
+| `research` | Investigate against primary sources, capture findings as markdown. |
+| `resolving-merge-conflicts` | Resolve an in-progress merge/rebase. |
+
+**Setup & guardrails (run once)**
+| Skill | Use it to |
+|---|---|
+| `setup-matt-pocock-skills` | Configure a repo for the tracker-based engineering skills. |
+| `git-guardrails-claude-code` | Block dangerous git commands via hooks. |
+| `setup-pre-commit` | Husky + lint-staged + typecheck/test pre-commit hooks. |
+| `setup-ts-deep-modules` | Wire dependency-cruiser so packages are deep modules. |
+| `wizard` | Generate a bash wizard for steps only a human can do. |
+
+**Meta / productivity**
+| Skill | Use it to |
+|---|---|
+| `ask-matt` | Router — ask which skill/flow fits your situation. |
+| `handoff` / `claude-handoff` | Compact the conversation for another agent to pick up. |
+| `writing-for-agents` | Write/edit skills, `AGENTS.md`, `CLAUDE.md`. |
+| `teach` | Have the agent teach you a concept/skill. |
+| `wait-what` | "That last message didn't land — re-pitch it." |
+
+Full source + descriptions: <https://github.com/mattpocock/skills>. The list here
+is a snapshot — run `/ask-matt` or browse the plugin for the current set.
+
 ## License
 
 MIT — see `LICENSE`. Copy it into anything freely.
